@@ -66,6 +66,16 @@ def add_change_percentages(rows: list[dict]) -> None:
         previous = row
 
 
+def format_money_values(rows: list[dict]) -> None:
+    """Comma-group large money values for readability."""
+    for row in rows:
+        if not row.get("session_date"):
+            continue
+        for column in VALUE_COLUMNS:
+            value = int(str(row[column]).replace(",", ""))
+            row[column] = f"{value:,}"
+
+
 def save(row: dict) -> str:
     rows: list[dict] = []
     if CSV_FILE.exists():
@@ -81,6 +91,7 @@ def save(row: dict) -> str:
         rows.append(new_row)
         action = "added"
     add_change_percentages(rows)
+    format_money_values(rows)
     with CSV_FILE.open("w", newline="", encoding="utf-8-sig") as f:
         w = csv.DictWriter(f, fieldnames=COLUMNS)
         w.writeheader()
