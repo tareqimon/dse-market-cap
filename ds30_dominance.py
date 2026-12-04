@@ -8,8 +8,8 @@ writes one CSV per trading session:
     data/ds30-dominance-YYYY-MM-DD.csv
 
 The market-wide fields are session_date, equity, mutual_fund, debt and
-total (raw BDT, as in dse_market_cap.csv). Company market caps are in
-BDT crore, matching the dominance file format used for 2026-12-03.
+total (raw BDT, as in dse_market_cap.csv). Large money values are
+comma-grouped for readability. Company market caps are in BDT crore.
 """
 import csv
 import json
@@ -304,21 +304,21 @@ def build_rows(market: dict, companies: list[dict]) -> list[dict]:
         rows.append(
             {
                 "session_date": session_date,
-                "equity": market["equity"],
-                "mutual_fund": market["mutual_fund"],
-                "debt": market["debt"],
-                "total": market["total"],
+                "equity": f"{market['equity']:,}",
+                "mutual_fund": f"{market['mutual_fund']:,}",
+                "debt": f"{market['debt']:,}",
+                "total": f"{market['total']:,}",
                 "ticker": company["ticker"],
-                "total_market_cap_bdt_crore": round(
-                    company["total_market_cap_bdt"] / 10_000_000, 3
+                "total_market_cap_bdt_crore": (
+                    f"{company['total_market_cap_bdt'] / 10_000_000:,.3f}"
                 ),
                 "total_market_cap_rank": rank,
                 "share_of_total_equity_market_cap_percent": round(total_share, 4),
                 "cumulative_share_of_total_equity_market_cap_percent": round(
                     running_total_share, 4
                 ),
-                "free_float_market_cap_bdt_crore": round(
-                    company["free_float_market_cap_bdt"] / 10_000_000, 3
+                "free_float_market_cap_bdt_crore": (
+                    f"{company['free_float_market_cap_bdt'] / 10_000_000:,.3f}"
                 ),
                 "free_float_rank": free_float_rank[company["ticker"]],
                 "share_of_ds30_free_float_market_cap_percent": round(
