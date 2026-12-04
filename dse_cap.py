@@ -1,7 +1,8 @@
 """DSE Market Capitalisation collector.
 
 Fetches day-end MARKET CAPITALISATION from DSE's public JSON API and
-appends one row per trading session to dse_market_cap.csv.
+appends one row per trading session to dse_market_cap.csv. It also
+writes dse_market_cap.xlsx with wrapped headers and value-sized columns.
 Safe to run multiple times a day: same session_date is recorded once
 (existing row for that date is updated, not duplicated).
 
@@ -16,6 +17,7 @@ from pathlib import Path
 
 API_URL = "https://www.dse.com.bd/api/live/market-statistics"
 CSV_FILE = Path(__file__).with_name("dse_market_cap.csv")
+XLSX_FILE = CSV_FILE.with_suffix(".xlsx")
 COLUMNS = [
     "session_date",
     "equity",
@@ -92,10 +94,23 @@ def save(row: dict) -> str:
         action = "added"
     add_change_percentages(rows)
     format_money_values(rows)
+    output_rows = [{c: r.get(c, "") for c in COLUMNS} for r in rows]
     with CSV_FILE.open("w", newline="", encoding="utf-8-sig") as f:
         w = csv.DictWriter(f, fieldnames=COLUMNS)
         w.writeheader()
-        w.writerows([{c: r.get(c, "") for c in COLUMNS} for r in rows])
+        w.writerows(output_rows)
+
+    from formatted_xlsx import OLD_WIDTHS, write_formatted_xlsx
+
+    write_formatted_xlsx(
+        rows=output_rows,
+        columns=COLUMNS,
+        xlsx_path=XLSX_FILE,
+        sheet_name="dse_market_cap",
+        title="DSE market capitalisation",
+        widths=OLD_WIDTHS,
+        header_height=42,
+    )
     return action
 
 
@@ -103,4 +118,4 @@ if __name__ == "__main__":
     row = fetch()
     assert row["session_date"] and row["total"] > 0, f"Bad API data: {row}"
     action = save(row)
-    print(f"{action}: {row} -> {CSV_FILE.resolve()}")
+    print(f"{action}: {row} -> {CSV_FILE.resolve()} and {XLSX_FILE.resolve()}")

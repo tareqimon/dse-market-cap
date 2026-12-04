@@ -3,14 +3,17 @@
 Fetches the current DS30 constituents and each company's total and
 free-float market capitalisation from DSE, combines them with the
 market-wide capitalisation figures already collected by dse_cap.py, and
-writes one CSV per trading session:
+writes one CSV and one formatted XLSX workbook per trading session:
 
     data/ds30-dominance-YYYY-MM-DD.csv
+    data/ds30-dominance-YYYY-MM-DD.xlsx
 
 The market-wide fields are session_date, equity, mutual_fund, debt and
 total (raw BDT, as in dse_market_cap.csv). Large money values are
-comma-grouped for readability, and numeric values are shown with two
-decimal places. Company market caps are in BDT crore.
+comma-grouped for readability. Percentages show two decimal places and
+a trailing % sign; ranks are integers; other numeric values show two
+decimal places. Company market caps are in BDT crore. The XLSX header
+row is taller with wrapped titles and value-sized columns.
 """
 import csv
 import json
@@ -313,7 +316,7 @@ def build_rows(market: dict, companies: list[dict]) -> list[dict]:
                 "total_market_cap_bdt_crore": (
                     f"{company['total_market_cap_bdt'] / 10_000_000:,.2f}"
                 ),
-                "total_market_cap_rank": f"{rank:.2f}",
+                "total_market_cap_rank": str(rank),
                 "share_of_total_equity_market_cap_%": f"{total_share:.2f}%",
                 "cumulative_share_of_total_equity_market_cap_%": (
                     f"{running_total_share:.2f}%"
@@ -321,7 +324,7 @@ def build_rows(market: dict, companies: list[dict]) -> list[dict]:
                 "free_float_market_cap_bdt_crore": (
                     f"{company['free_float_market_cap_bdt'] / 10_000_000:,.2f}"
                 ),
-                "free_float_rank": f"{free_float_rank[company['ticker']]:.2f}",
+                "free_float_rank": str(free_float_rank[company["ticker"]]),
                 "share_of_ds30_free_float_market_cap_%": (
                     f"{company['free_float_market_cap_bdt'] / ds30_free_float * 100:.2f}%"
                 ),
@@ -345,6 +348,21 @@ def write_rows(rows: list[dict], output_dir: Path = OUTPUT_DIR) -> Path:
         writer = csv.DictWriter(file, fieldnames=COLUMNS)
         writer.writeheader()
         writer.writerows(rows)
+
+    from formatted_xlsx import DS30_WIDTHS, write_formatted_xlsx
+
+    write_formatted_xlsx(
+        rows=rows,
+        columns=COLUMNS,
+        xlsx_path=path.with_suffix(".xlsx"),
+        sheet_name=f"ds30_{rows[0]['session_date']}",
+        title=(
+            "DS30 total and free-float dominance "
+            f"{rows[0]['session_date']}"
+        ),
+        widths=DS30_WIDTHS,
+        header_height=84,
+    )
     return path
 
 
@@ -358,7 +376,10 @@ def main() -> None:
 
     rows = build_rows(market, companies)
     path = write_rows(rows)
-    print(f"Wrote {len(rows)} DS30 rows for {market['session_date']} to {path}")
+    print(
+        f"Wrote {len(rows)} DS30 rows for {market['session_date']} "
+        f"to {path} and {path.with_suffix('.xlsx')}"
+    )
 
 
 if __name__ == "__main__":
