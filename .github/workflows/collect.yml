@@ -25,7 +25,7 @@ jobs:
         run: |
           git config user.name "dse-bot"
           git config user.email "dse-bot@users.noreply.github.com"
-          git add dse_market_cap.csv dse_market_cap.xlsx
+          git add dse_market_cap.csv dse_market_cap.xlsx docs/dse_market_cap.html
           git diff --staged --quiet || git commit -m "Update DSE market cap $(date -u +%F)"
           git push
       - name: Fetch DS30 dominance
@@ -34,6 +34,6 @@ jobs:
         run: |
           git config user.name "dse-bot"
           git config user.email "dse-bot@users.noreply.github.com"
-          git add data/ds30-dominance-*.csv data/ds30-dominance-*.xlsx
+          git add data/ds30-dominance-*.csv data/ds30-dominance-*.xlsx docs/index.html docs/data/ds30-dominance-*.html
           git diff --staged --quiet || git commit -m "Update DS30 dominance $(date -u +%F)"
           git push
