@@ -17,7 +17,19 @@ from pathlib import Path
 
 API_URL = "https://www.dse.com.bd/api/live/market-statistics"
 CSV_FILE = Path(__file__).with_name("dse_market_cap.csv")
-COLUMNS = ["fetched_at", "session_date", "equity", "mutual_fund", "debt", "total"]
+COLUMNS = [
+    "fetched_at",
+    "session_date",
+    "equity",
+    "equity_change_percent",
+    "mutual_fund",
+    "mutual_fund_change_percent",
+    "debt",
+    "debt_change_percent",
+    "total",
+    "total_change_percent",
+]
+VALUE_COLUMNS = ["equity", "mutual_fund", "debt", "total"]
 
 
 def fetch() -> dict:
@@ -32,6 +44,28 @@ def fetch() -> dict:
         "debt": int(cap.get("debt") or 0),
         "total": int(cap.get("total") or 0),
     }
+
+
+def add_change_percentages(rows: list[dict]) -> None:
+    """Add each value's percent change from the previous recorded session."""
+    dated_rows = [row for row in rows if row.get("session_date")]
+    dated_rows.sort(key=lambda row: row["session_date"])
+
+    previous = None
+    for row in dated_rows:
+        for column in VALUE_COLUMNS:
+            change_column = f"{column}_change_percent"
+            if previous is None:
+                row[change_column] = ""
+                continue
+            current_value = float(str(row[column]).replace(",", ""))
+            previous_value = float(str(previous[column]).replace(",", ""))
+            row[change_column] = (
+                round((current_value / previous_value - 1) * 100, 4)
+                if previous_value
+                else ""
+            )
+        previous = row
 
 
 def save(row: dict) -> str:
@@ -49,6 +83,7 @@ def save(row: dict) -> str:
     else:
         rows.append(new_row)
         action = "added"
+    add_change_percentages(rows)
     with CSV_FILE.open("w", newline="", encoding="utf-8-sig") as f:
         w = csv.DictWriter(f, fieldnames=COLUMNS)
         w.writeheader()
