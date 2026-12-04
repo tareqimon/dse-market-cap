@@ -67,13 +67,13 @@ def add_change_percentages(rows: list[dict]) -> None:
 
 
 def format_money_values(rows: list[dict]) -> None:
-    """Comma-group large money values for readability."""
+    """Comma-group large money values and show two decimal places."""
     for row in rows:
         if not row.get("session_date"):
             continue
         for column in VALUE_COLUMNS:
-            value = int(str(row[column]).replace(",", ""))
-            row[column] = f"{value:,}"
+            value = int(float(str(row[column]).replace(",", "")))
+            row[column] = f"{value:,}.00"
 
 
 def save(row: dict) -> str:

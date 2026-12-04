@@ -9,7 +9,8 @@ writes one CSV per trading session:
 
 The market-wide fields are session_date, equity, mutual_fund, debt and
 total (raw BDT, as in dse_market_cap.csv). Large money values are
-comma-grouped for readability. Company market caps are in BDT crore.
+comma-grouped for readability, and numeric values are shown with two
+decimal places. Company market caps are in BDT crore.
 """
 import csv
 import json
@@ -304,23 +305,23 @@ def build_rows(market: dict, companies: list[dict]) -> list[dict]:
         rows.append(
             {
                 "session_date": session_date,
-                "equity": f"{market['equity']:,}",
-                "mutual_fund": f"{market['mutual_fund']:,}",
-                "debt": f"{market['debt']:,}",
-                "total": f"{market['total']:,}",
+                "equity": f"{market['equity']:,.2f}",
+                "mutual_fund": f"{market['mutual_fund']:,.2f}",
+                "debt": f"{market['debt']:,.2f}",
+                "total": f"{market['total']:,.2f}",
                 "ticker": company["ticker"],
                 "total_market_cap_bdt_crore": (
-                    f"{company['total_market_cap_bdt'] / 10_000_000:,.3f}"
+                    f"{company['total_market_cap_bdt'] / 10_000_000:,.2f}"
                 ),
-                "total_market_cap_rank": rank,
+                "total_market_cap_rank": f"{rank:.2f}",
                 "share_of_total_equity_market_cap_%": f"{total_share:.2f}%",
                 "cumulative_share_of_total_equity_market_cap_%": (
                     f"{running_total_share:.2f}%"
                 ),
                 "free_float_market_cap_bdt_crore": (
-                    f"{company['free_float_market_cap_bdt'] / 10_000_000:,.3f}"
+                    f"{company['free_float_market_cap_bdt'] / 10_000_000:,.2f}"
                 ),
-                "free_float_rank": free_float_rank[company["ticker"]],
+                "free_float_rank": f"{free_float_rank[company['ticker']]:.2f}",
                 "share_of_ds30_free_float_market_cap_%": (
                     f"{company['free_float_market_cap_bdt'] / ds30_free_float * 100:.2f}%"
                 ),
