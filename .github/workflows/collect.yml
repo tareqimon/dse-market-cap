@@ -17,21 +17,23 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
+      - name: Install XLSX dependency
+        run: python -m pip install openpyxl
       - name: Fetch market cap
         run: python dse_cap.py
-      - name: Commit market cap CSV
+      - name: Commit market cap files
         run: |
           git config user.name "dse-bot"
           git config user.email "dse-bot@users.noreply.github.com"
-          git add dse_market_cap.csv
+          git add dse_market_cap.csv dse_market_cap.xlsx
           git diff --staged --quiet || git commit -m "Update DSE market cap $(date -u +%F)"
           git push
       - name: Fetch DS30 dominance
         run: python ds30_dominance.py
-      - name: Commit DS30 dominance CSV
+      - name: Commit DS30 dominance files
         run: |
           git config user.name "dse-bot"
           git config user.email "dse-bot@users.noreply.github.com"
-          git add data/ds30-dominance-*.csv
+          git add data/ds30-dominance-*.csv data/ds30-dominance-*.xlsx
           git diff --staged --quiet || git commit -m "Update DS30 dominance $(date -u +%F)"
           git push
