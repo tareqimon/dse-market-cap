@@ -80,7 +80,7 @@ def save(row: dict) -> str:
     rows: list[dict] = []
     if CSV_FILE.exists():
         with CSV_FILE.open("r", newline="", encoding="utf-8-sig") as f:
-            rows = list(csv.DictReader(f))
+            rows = [row for row in csv.DictReader(f) if row.get("session_date")]
     new_row = dict(row)
     for r in rows:
         if r.get("session_date") == row["session_date"]:
