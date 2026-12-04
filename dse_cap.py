@@ -21,13 +21,13 @@ COLUMNS = [
     "fetched_at",
     "session_date",
     "equity",
-    "equity_change_percent",
+    "equity_%",
     "mutual_fund",
-    "mutual_fund_change_percent",
+    "mutual_fund_%",
     "debt",
-    "debt_change_percent",
+    "debt_%",
     "total",
-    "total_change_percent",
+    "total_%",
 ]
 VALUE_COLUMNS = ["equity", "mutual_fund", "debt", "total"]
 
@@ -54,14 +54,14 @@ def add_change_percentages(rows: list[dict]) -> None:
     previous = None
     for row in dated_rows:
         for column in VALUE_COLUMNS:
-            change_column = f"{column}_change_percent"
+            change_column = f"{column}_%"
             if previous is None:
                 row[change_column] = ""
                 continue
             current_value = float(str(row[column]).replace(",", ""))
             previous_value = float(str(previous[column]).replace(",", ""))
             row[change_column] = (
-                round((current_value / previous_value - 1) * 100, 4)
+                f"{(current_value / previous_value - 1) * 100:.2f}%"
                 if previous_value
                 else ""
             )
