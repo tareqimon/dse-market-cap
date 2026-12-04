@@ -12,13 +12,11 @@ Schedule suggestion (Windows Task Scheduler): Sun-Thu 15:00 Dhaka time
 import csv
 import json
 import urllib.request
-from datetime import datetime
 from pathlib import Path
 
 API_URL = "https://www.dse.com.bd/api/live/market-statistics"
 CSV_FILE = Path(__file__).with_name("dse_market_cap.csv")
 COLUMNS = [
-    "fetched_at",
     "session_date",
     "equity",
     "equity_%",
@@ -73,8 +71,7 @@ def save(row: dict) -> str:
     if CSV_FILE.exists():
         with CSV_FILE.open("r", newline="", encoding="utf-8-sig") as f:
             rows = list(csv.DictReader(f))
-    now = datetime.now().astimezone().isoformat()
-    new_row = {"fetched_at": now, **row}
+    new_row = dict(row)
     for r in rows:
         if r.get("session_date") == row["session_date"]:
             r.update(new_row)
