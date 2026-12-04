@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSE market capitalisation</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #1f1f1f;
+  background: #f6f8fb;
+}
+main { padding: 20px; }
+h1 { margin: 0 0 8px; font-size: 24px; color: #1f3864; }
+p { margin: 0 0 16px; color: #444; }
+nav { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 16px; }
+a { color: #1756a9; }
+nav a {
+  padding: 7px 10px;
+  border: 1px solid #b4c6e7;
+  border-radius: 6px;
+  background: #fff;
+  text-decoration: none;
+}
+.table-wrap {
+  overflow: auto;
+  max-height: calc(100vh - 150px);
+  border: 1px solid #b4c6e7;
+  background: #fff;
+}
+table { border-collapse: collapse; table-layout: fixed; font-size: 13px; }
+th, td {
+  border: 1px solid #b4c6e7;
+  padding: 6px 7px;
+  white-space: nowrap;
+}
+th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #d9e2f3;
+  color: #1f3864;
+  text-align: center;
+  vertical-align: middle;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+td { text-align: right; font-variant-numeric: tabular-nums; }
+td.ticker { text-align: center; }
+tbody tr:nth-child(even) { background: #f2f6fc; }
+ul { line-height: 1.9; }
+</style>
+</head>
+<body>
+<main>
+
+<h1>DSE market capitalisation</h1>
+<p>37 data rows. Full column titles are wrapped; columns are sized for the values.</p>
+<nav><a href="index.html">All previews</a><a href="https://github.com/tareqimon/dse-market-cap/blob/main/dse_market_cap.csv">CSV</a><a href="https://raw.githubusercontent.com/tareqimon/dse-market-cap/main/dse_market_cap.xlsx">XLSX</a></nav>
+<div class="table-wrap">
+<table>
+<colgroup><col style="width:86px"><col style="width:158px"><col style="width:72px"><col style="width:144px"><col style="width:86px"><col style="width:158px"><col style="width:72px"><col style="width:158px"><col style="width:72px"></colgroup>
+<thead><tr><th>session_date</th><th>equity</th><th>equity_%</th><th>mutual_fund</th><th>mutual_fund_%</th><th>debt</th><th>debt_%</th><th>total</th><th>total_%</th></tr></thead>
+<tbody><tr><td>2026-10-08</td><td>3,413,080,931,765.00</td><td></td><td>30,241,298,612.00</td><td></td><td>3,398,740,237,250.00</td><td></td><td>6,842,062,467,628.00</td><td></td></tr><tr><td>2026-10-11</td><td>3,400,975,229,748.00</td><td>-0.35%</td><td>29,372,409,966.00</td><td>-2.87%</td><td>3,412,319,428,804.00</td><td>0.40%</td><td>6,842,667,068,517.00</td><td>0.01%</td></tr><tr><td>2026-10-12</td><td>3,370,778,373,058.00</td><td>-0.89%</td><td>28,526,333,708.00</td><td>-2.88%</td><td>3,429,370,034,751.00</td><td>0.50%</td><td>6,828,674,741,517.00</td><td>-0.20%</td></tr><tr><td>2026-10-13</td><td>3,369,028,160,430.00</td><td>-0.05%</td><td>29,865,432,684.00</td><td>4.69%</td><td>3,437,071,639,791.00</td><td>0.22%</td><td>6,835,965,232,905.00</td><td>0.11%</td></tr><tr><td>2026-10-14</td><td>3,376,644,317,630.00</td><td>0.23%</td><td>29,775,707,367.00</td><td>-0.30%</td><td>3,439,939,809,400.00</td><td>0.08%</td><td>6,846,359,834,397.00</td><td>0.15%</td></tr><tr><td>2026-10-15</td><td>3,388,147,971,595.00</td><td>0.34%</td><td>30,458,123,965.00</td><td>2.29%</td><td>3,422,473,210,678.00</td><td>-0.51%</td><td>6,841,079,306,238.00</td><td>-0.08%</td></tr><tr><td>2026-10-18</td><td>3,374,010,388,820.00</td><td>-0.42%</td><td>29,837,573,714.00</td><td>-2.04%</td><td>3,421,175,112,322.00</td><td>-0.04%</td><td>6,825,023,074,855.00</td><td>-0.23%</td></tr><tr><td>2026-10-19</td><td>3,388,708,559,824.00</td><td>0.44%</td><td>30,387,459,911.00</td><td>1.84%</td><td>3,396,781,227,630.00</td><td>-0.71%</td><td>6,815,877,247,365.00</td><td>-0.13%</td></tr><tr><td>2026-10-25</td><td>3,374,449,057,339.00</td><td>-0.42%</td><td>30,021,072,312.00</td><td>-1.21%</td><td>3,384,237,796,435.00</td><td>-0.37%</td><td>6,788,707,926,085.00</td><td>-0.40%</td></tr><tr><td>2026-10-26</td><td>3,357,239,546,358.00</td><td>-0.51%</td><td>29,702,256,834.00</td><td>-1.06%</td><td>3,376,084,226,839.00</td><td>-0.24%</td><td>6,763,026,030,031.00</td><td>-0.38%</td></tr><tr><td>2026-10-27</td><td>3,348,004,591,912.00</td><td>-0.28%</td><td>29,364,154,265.00</td><td>-1.14%</td><td>3,324,557,212,545.00</td><td>-1.53%</td><td>6,701,925,958,722.00</td><td>-0.90%</td></tr><tr><td>2026-10-28</td><td>3,371,975,229,823.00</td><td>0.72%</td><td>29,473,821,647.00</td><td>0.37%</td><td>3,333,331,988,732.00</td><td>0.26%</td><td>6,734,781,040,202.00</td><td>0.49%</td></tr><tr><td>2026-10-29</td><td>3,356,012,202,531.00</td><td>-0.47%</td><td>29,832,946,259.00</td><td>1.22%</td><td>3,358,917,645,882.00</td><td>0.77%</td><td>6,744,762,794,672.00</td><td>0.15%</td></tr><tr><td>2026-11-01</td><td>3,330,819,690,301.00</td><td>-0.75%</td><td>30,688,330,843.00</td><td>2.87%</td><td>3,379,969,640,130.00</td><td>0.63%</td><td>6,741,477,661,274.00</td><td>-0.05%</td></tr><tr><td>2026-11-02</td><td>3,293,446,489,484.00</td><td>-1.12%</td><td>29,939,214,828.00</td><td>-2.44%</td><td>3,357,734,006,852.00</td><td>-0.66%</td><td>6,681,119,711,164.00</td><td>-0.90%</td></tr><tr><td>2026-11-03</td><td>3,267,933,399,947.00</td><td>-0.77%</td><td>29,287,136,893.00</td><td>-2.18%</td><td>3,365,076,253,457.00</td><td>0.22%</td><td>6,662,296,790,296.00</td><td>-0.28%</td></tr><tr><td>2026-11-04</td><td>3,299,704,033,643.00</td><td>0.97%</td><td>29,447,023,849.00</td><td>0.55%</td><td>3,369,123,626,458.00</td><td>0.12%</td><td>6,698,274,683,949.00</td><td>0.54%</td></tr><tr><td>2026-11-05</td><td>3,333,670,827,658.00</td><td>1.03%</td><td>29,231,280,829.00</td><td>-0.73%</td><td>3,372,634,273,275.00</td><td>0.10%</td><td>6,735,536,381,763.00</td><td>0.56%</td></tr><tr><td>2026-11-08</td><td>3,325,177,474,479.00</td><td>-0.25%</td><td>29,096,041,290.00</td><td>-0.46%</td><td>3,337,858,592,470.00</td><td>-1.03%</td><td>6,692,132,108,239.00</td><td>-0.64%</td></tr><tr><td>2026-11-09</td><td>3,324,065,340,239.00</td><td>-0.03%</td><td>28,838,277,603.00</td><td>-0.89%</td><td>3,350,828,986,594.00</td><td>0.39%</td><td>6,703,732,604,436.00</td><td>0.17%</td></tr><tr><td>2026-11-10</td><td>3,345,181,780,477.00</td><td>0.64%</td><td>28,820,217,609.00</td><td>-0.06%</td><td>3,308,749,025,370.00</td><td>-1.26%</td><td>6,682,751,023,456.00</td><td>-0.31%</td></tr><tr><td>2026-11-11</td><td>3,350,425,238,278.00</td><td>0.16%</td><td>29,306,725,340.00</td><td>1.69%</td><td>3,314,721,999,043.00</td><td>0.18%</td><td>6,694,453,962,661.00</td><td>0.18%</td></tr><tr><td>2026-11-12</td><td>3,352,643,816,509.00</td><td>0.07%</td><td>29,033,479,444.00</td><td>-0.93%</td><td>3,317,518,842,551.00</td><td>0.08%</td><td>6,699,196,138,503.00</td><td>0.07%</td></tr><tr><td>2026-11-15</td><td>3,362,235,640,577.00</td><td>0.29%</td><td>29,625,790,502.00</td><td>2.04%</td><td>3,317,516,255,152.00</td><td>-0.00%</td><td>6,709,377,686,230.00</td><td>0.15%</td></tr><tr><td>2026-11-16</td><td>3,370,499,687,572.00</td><td>0.25%</td><td>29,368,204,697.00</td><td>-0.87%</td><td>3,325,669,770,342.00</td><td>0.25%</td><td>6,725,537,662,611.00</td><td>0.24%</td></tr><tr><td>2026-11-17</td><td>3,389,864,303,085.00</td><td>0.57%</td><td>29,175,207,684.00</td><td>-0.66%</td><td>3,319,674,216,002.00</td><td>-0.18%</td><td>6,738,713,726,771.00</td><td>0.20%</td></tr><tr><td>2026-11-18</td><td>3,391,836,086,059.00</td><td>0.06%</td><td>29,155,317,802.00</td><td>-0.07%</td><td>3,321,126,327,647.00</td><td>0.04%</td><td>6,742,117,731,509.00</td><td>0.05%</td></tr><tr><td>2026-11-19</td><td>3,392,912,626,060.00</td><td>0.03%</td><td>28,941,064,251.00</td><td>-0.73%</td><td>3,311,869,702,083.00</td><td>-0.28%</td><td>6,733,723,392,394.00</td><td>-0.12%</td></tr><tr><td>2026-11-22</td><td>3,421,351,906,399.00</td><td>0.84%</td><td>28,802,978,980.00</td><td>-0.48%</td><td>3,308,776,326,499.00</td><td>-0.09%</td><td>6,758,931,211,878.00</td><td>0.37%</td></tr><tr><td>2026-11-23</td><td>3,415,584,934,248.00</td><td>-0.17%</td><td>28,684,212,666.00</td><td>-0.41%</td><td>3,308,282,562,638.00</td><td>-0.01%</td><td>6,752,551,709,552.00</td><td>-0.09%</td></tr><tr><td>2026-11-24</td><td>3,427,658,045,746.00</td><td>0.35%</td><td>28,658,995,372.00</td><td>-0.09%</td><td>3,295,588,129,251.00</td><td>-0.38%</td><td>6,751,905,170,370.00</td><td>-0.01%</td></tr><tr><td>2026-11-25</td><td>3,397,212,467,600.00</td><td>-0.89%</td><td>28,433,637,561.00</td><td>-0.79%</td><td>3,289,421,404,651.00</td><td>-0.19%</td><td>6,715,067,509,812.00</td><td>-0.55%</td></tr><tr><td>2026-11-26</td><td>3,397,764,983,584.00</td><td>0.02%</td><td>28,819,177,301.00</td><td>1.36%</td><td>3,276,110,404,880.00</td><td>-0.40%</td><td>6,702,694,565,766.00</td><td>-0.18%</td></tr><tr><td>2026-11-29</td><td>3,413,695,298,508.00</td><td>0.47%</td><td>29,357,351,784.00</td><td>1.87%</td><td>3,291,771,179,640.00</td><td>0.48%</td><td>6,734,823,829,932.00</td><td>0.48%</td></tr><tr><td>2026-11-30</td><td>3,417,093,790,344.00</td><td>0.10%</td><td>29,316,262,595.00</td><td>-0.14%</td><td>3,274,539,249,278.00</td><td>-0.52%</td><td>6,720,949,302,218.00</td><td>-0.21%</td></tr><tr><td>2026-12-01</td><td>3,442,725,357,378.00</td><td>0.75%</td><td>29,919,000,100.00</td><td>2.06%</td><td>3,301,284,877,922.00</td><td>0.82%</td><td>6,773,929,235,400.00</td><td>0.79%</td></tr><tr><td>2026-12-03</td><td>3,418,581,906,093.00</td><td>-0.70%</td><td>30,422,830,296.00</td><td>1.68%</td><td>3,304,207,160,791.00</td><td>0.09%</td><td>6,753,211,897,180.00</td><td>-0.31%</td></tr></tbody>
+</table>
+</div>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSE market cap previews</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #1f1f1f;
+  background: #f6f8fb;
+}
+main { padding: 20px; }
+h1 { margin: 0 0 8px; font-size: 24px; color: #1f3864; }
+p { margin: 0 0 16px; color: #444; }
+nav { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 16px; }
+a { color: #1756a9; }
+nav a {
+  padding: 7px 10px;
+  border: 1px solid #b4c6e7;
+  border-radius: 6px;
+  background: #fff;
+  text-decoration: none;
+}
+.table-wrap {
+  overflow: auto;
+  max-height: calc(100vh - 150px);
+  border: 1px solid #b4c6e7;
+  background: #fff;
+}
+table { border-collapse: collapse; table-layout: fixed; font-size: 13px; }
+th, td {
+  border: 1px solid #b4c6e7;
+  padding: 6px 7px;
+  white-space: nowrap;
+}
+th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #d9e2f3;
+  color: #1f3864;
+  text-align: center;
+  vertical-align: middle;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+td { text-align: right; font-variant-numeric: tabular-nums; }
+td.ticker { text-align: center; }
+tbody tr:nth-child(even) { background: #f2f6fc; }
+ul { line-height: 1.9; }
+</style>
+</head>
+<body>
+<main>
+
+<h1>DSE market cap previews</h1>
+<p>Browser-readable previews of the daily CSV/XLSX files.</p>
+<nav>
+<a href="dse_market_cap.html">DSE market capitalisation</a>
+<a href="https://github.com/tareqimon/dse-market-cap/blob/main/dse_market_cap.csv">Market cap CSV</a>
+<a href="https://raw.githubusercontent.com/tareqimon/dse-market-cap/main/dse_market_cap.xlsx">Market cap XLSX</a>
+</nav>
+<p>Latest DS30 preview: <a href="data/ds30-dominance-2026-12-03.html">ds30-dominance-2026-12-03</a></p>
+<h2>DS30 dominance by date</h2>
+<ul><li><a href="data/ds30-dominance-2026-12-03.html">DS30 dominance 2026-12-03</a></li></ul>
+
+</main>
+</body>
+</html>

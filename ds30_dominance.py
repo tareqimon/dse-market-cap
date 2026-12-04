@@ -3,17 +3,19 @@
 Fetches the current DS30 constituents and each company's total and
 free-float market capitalisation from DSE, combines them with the
 market-wide capitalisation figures already collected by dse_cap.py, and
-writes one CSV and one formatted XLSX workbook per trading session:
+writes one CSV, one formatted XLSX workbook and one HTML preview per
+trading session:
 
     data/ds30-dominance-YYYY-MM-DD.csv
     data/ds30-dominance-YYYY-MM-DD.xlsx
+    docs/data/ds30-dominance-YYYY-MM-DD.html
 
 The market-wide fields are session_date, equity, mutual_fund, debt and
 total (raw BDT, as in dse_market_cap.csv). Large money values are
 comma-grouped for readability. Percentages show two decimal places and
 a trailing % sign; ranks are integers; other numeric values show two
-decimal places. Company market caps are in BDT crore. The XLSX header
-row is taller with wrapped titles and value-sized columns.
+decimal places. Company market caps are in BDT crore. The XLSX and HTML
+header rows use wrapped titles and value-sized columns.
 """
 import csv
 import json
@@ -363,6 +365,27 @@ def write_rows(rows: list[dict], output_dir: Path = OUTPUT_DIR) -> Path:
         widths=DS30_WIDTHS,
         header_height=84,
     )
+
+    from web_preview import RAW_URL, REPO_URL, write_index, write_table_preview
+
+    docs_dir = output_dir.parent / "docs"
+    preview_path = docs_dir / "data" / path.with_suffix(".html").name
+    write_table_preview(
+        rows=rows,
+        columns=COLUMNS,
+        html_path=preview_path,
+        title=(
+            "DS30 total and free-float dominance "
+            f"{rows[0]['session_date']}"
+        ),
+        widths=DS30_WIDTHS,
+        download_links=[
+            ("CSV", f"{REPO_URL}/blob/main/data/{path.name}"),
+            ("XLSX", f"{RAW_URL}/data/{path.with_suffix('.xlsx').name}"),
+        ],
+        back_href="../index.html",
+    )
+    write_index(docs_dir)
     return path
 
 
@@ -378,7 +401,8 @@ def main() -> None:
     path = write_rows(rows)
     print(
         f"Wrote {len(rows)} DS30 rows for {market['session_date']} "
-        f"to {path} and {path.with_suffix('.xlsx')}"
+        f"to {path}, {path.with_suffix('.xlsx')} and "
+        f"{path.parent.parent / 'docs' / 'data' / path.with_suffix('.html').name}"
     )
 
 

@@ -2,7 +2,8 @@
 
 Fetches day-end MARKET CAPITALISATION from DSE's public JSON API and
 appends one row per trading session to dse_market_cap.csv. It also
-writes dse_market_cap.xlsx with wrapped headers and value-sized columns.
+writes dse_market_cap.xlsx with wrapped headers and value-sized columns,
+plus docs/dse_market_cap.html for browser preview on GitHub Pages.
 Safe to run multiple times a day: same session_date is recorded once
 (existing row for that date is updated, not duplicated).
 
@@ -18,6 +19,7 @@ from pathlib import Path
 API_URL = "https://www.dse.com.bd/api/live/market-statistics"
 CSV_FILE = Path(__file__).with_name("dse_market_cap.csv")
 XLSX_FILE = CSV_FILE.with_suffix(".xlsx")
+PREVIEW_FILE = Path(__file__).parent / "docs" / "dse_market_cap.html"
 COLUMNS = [
     "session_date",
     "equity",
@@ -111,6 +113,21 @@ def save(row: dict) -> str:
         widths=OLD_WIDTHS,
         header_height=42,
     )
+
+    from web_preview import RAW_URL, REPO_URL, write_table_preview
+
+    write_table_preview(
+        rows=output_rows,
+        columns=COLUMNS,
+        html_path=PREVIEW_FILE,
+        title="DSE market capitalisation",
+        widths=OLD_WIDTHS,
+        download_links=[
+            ("CSV", f"{REPO_URL}/blob/main/dse_market_cap.csv"),
+            ("XLSX", f"{RAW_URL}/dse_market_cap.xlsx"),
+        ],
+        back_href="index.html",
+    )
     return action
 
 
@@ -118,4 +135,7 @@ if __name__ == "__main__":
     row = fetch()
     assert row["session_date"] and row["total"] > 0, f"Bad API data: {row}"
     action = save(row)
-    print(f"{action}: {row} -> {CSV_FILE.resolve()} and {XLSX_FILE.resolve()}")
+    print(
+        f"{action}: {row} -> {CSV_FILE.resolve()}, "
+        f"{XLSX_FILE.resolve()} and {PREVIEW_FILE.resolve()}"
+    )
