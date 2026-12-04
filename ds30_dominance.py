@@ -34,13 +34,13 @@ COLUMNS = [
     "ticker",
     "total_market_cap_bdt_crore",
     "total_market_cap_rank",
-    "share_of_total_equity_market_cap_percent",
-    "cumulative_share_of_total_equity_market_cap_percent",
+    "share_of_total_equity_market_cap_%",
+    "cumulative_share_of_total_equity_market_cap_%",
     "free_float_market_cap_bdt_crore",
     "free_float_rank",
-    "share_of_ds30_free_float_market_cap_percent",
-    "cumulative_share_of_ds30_free_float_market_cap_percent",
-    "free_float_share_of_total_equity_market_cap_percent",
+    "share_of_ds30_free_float_market_cap_%",
+    "cumulative_share_of_ds30_free_float_market_cap_%",
+    "free_float_share_of_total_equity_market_cap_%",
 ]
 
 HEADERS = {"User-Agent": "Mozilla/5.0"}
@@ -313,23 +313,22 @@ def build_rows(market: dict, companies: list[dict]) -> list[dict]:
                     f"{company['total_market_cap_bdt'] / 10_000_000:,.3f}"
                 ),
                 "total_market_cap_rank": rank,
-                "share_of_total_equity_market_cap_percent": round(total_share, 4),
-                "cumulative_share_of_total_equity_market_cap_percent": round(
-                    running_total_share, 4
+                "share_of_total_equity_market_cap_%": f"{total_share:.2f}%",
+                "cumulative_share_of_total_equity_market_cap_%": (
+                    f"{running_total_share:.2f}%"
                 ),
                 "free_float_market_cap_bdt_crore": (
                     f"{company['free_float_market_cap_bdt'] / 10_000_000:,.3f}"
                 ),
                 "free_float_rank": free_float_rank[company["ticker"]],
-                "share_of_ds30_free_float_market_cap_percent": round(
-                    company["free_float_market_cap_bdt"] / ds30_free_float * 100,
-                    4,
+                "share_of_ds30_free_float_market_cap_%": (
+                    f"{company['free_float_market_cap_bdt'] / ds30_free_float * 100:.2f}%"
                 ),
-                "cumulative_share_of_ds30_free_float_market_cap_percent": round(
-                    free_float_cumulative[company["ticker"]], 4
+                "cumulative_share_of_ds30_free_float_market_cap_%": (
+                    f"{free_float_cumulative[company['ticker']]:.2f}%"
                 ),
-                "free_float_share_of_total_equity_market_cap_percent": round(
-                    company["free_float_market_cap_bdt"] / equity * 100, 4
+                "free_float_share_of_total_equity_market_cap_%": (
+                    f"{company['free_float_market_cap_bdt'] / equity * 100:.2f}%"
                 ),
             }
         )
